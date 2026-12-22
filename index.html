@@ -7,27 +7,27 @@
 <title>Cubo Vascular Mágico</title>
 <style>
 :root{color-scheme:light;--bg:#e2edf3;--ink:#183b50;--muted:#4b6474;--card:#f7fafb;--border:#b9ccd6;--revealed:#d8e8ee}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{width:min(100%,730px);margin:auto;padding:clamp(12px,4vw,32px);text-align:center}
-header{margin:clamp(8px,3vw,22px) 0 20px}h1{font-size:clamp(23px,5vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.035em}p{margin:8px 0;color:var(--muted)}.subtitle{font-size:clamp(13px,3vw,16px)}
+header{margin:clamp(8px,3vw,22px) 0 20px}h1{font-size:clamp(1.4375rem,0.71875rem + 2.5vw,2.25rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.035em}p{margin:8px 0;color:var(--muted)}.subtitle{font-size:clamp(0.8125rem,0.40625rem + 1.5vw,1rem)}
 nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}nav[hidden]{display:none}
-.control{appearance:none;border:1px solid var(--border);background:#f7fafb;border-radius:8px;color:var(--ink);font:inherit;font-size:13px;padding:9px 12px;text-decoration:none;cursor:pointer}
+.control{appearance:none;border:1px solid var(--border);background:#f7fafb;border-radius:8px;color:var(--ink);font:inherit;font-size:0.8125rem;padding:9px 12px;text-decoration:none;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--g:clamp(5px,1.5vw,13px);gap:var(--g);container-type:inline-size;align-items:stretch}
 .tile{min-width:0;min-height:44px;min-height:calc((100cqi - 2 * var(--g)) / 3);display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(5px,1.4vw,16px);background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:10px;font:inherit;font-size:clamp(.8125rem,.65rem + .85vw,1.0625rem);font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer;overflow-wrap:anywhere;hyphens:manual;transition:background .15s,border-color .15s;touch-action:manipulation}
 .tile{flex-direction:column;gap:5px}.mnemonic{display:block;font-size:clamp(.75rem,.68rem + .3vw,.8125rem);line-height:1.3;max-width:100%;font-weight:500;color:var(--muted)}.tile[aria-pressed=true]{background:var(--revealed);border-color:#7c9eae;color:#173c51}.tile:focus-visible,.control:focus-visible{outline:3px solid #186d91;outline-offset:2px}
 @media(hover:hover){.tile:hover,.control:hover{background:#eaf1f5;border-color:#819cae}}
 @media(max-width:360px){.tile{padding:4px;border-radius:7px}}
-footer{margin:24px 0 8px;color:var(--muted);font-size:12px}footer p{margin:4px 0} .note{font-size:12px}
+footer{margin:24px 0 8px;color:var(--muted);font-size:0.75rem}footer p{margin:4px 0} .note{font-size:0.75rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 header .toplinks{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
 .toplinks a[aria-current="page"]{background:#d0e3ee;border-color:#7398ab;font-weight:700}
 .info-page{text-align:left}.info-page[hidden],.grid[hidden]{display:none}
 .info-page article{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(16px,4vw,24px);margin:12px 0}
-.info-page h2{font-size:clamp(19px,4vw,23px);line-height:1.2;margin:0 0 10px}.info-page h3{font-size:17px;margin:0 0 6px}
-.info-page p,.info-page li{font-size:16px;color:var(--ink);line-height:1.55}
+.info-page h2{font-size:clamp(1.1875rem,0.59375rem + 2vw,1.4375rem);line-height:1.2;margin:0 0 10px}.info-page h3{font-size:1.0625rem;margin:0 0 6px}
+.info-page p,.info-page li{font-size:1rem;color:var(--ink);line-height:1.55}
 .info-page ul,.info-page ol{padding-left:22px;margin:8px 0}.info-page li+li{margin-top:7px}
-.info-page .meta{font-size:13px;color:var(--muted);font-weight:650;margin:0 0 10px}
-.info-page a{color:#155d7d;text-underline-offset:3px}.info-page .priority{display:inline-block;color:#31576a;background:#dbe9ef;border-radius:5px;padding:3px 7px;margin-bottom:8px;font-size:13px;font-weight:650}
+.info-page .meta{font-size:0.8125rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.info-page a{color:#155d7d;text-underline-offset:3px}.info-page .priority{display:inline-block;color:#31576a;background:#dbe9ef;border-radius:5px;padding:3px 7px;margin-bottom:8px;font-size:0.8125rem;font-weight:650}
 /* A altura mínima acompanha a largura da coluna. A linha cresce com o maior conteúdo. */
 .case-tile{padding:0;gap:0;cursor:default;min-width:0}
 .case-tile.revealed{background:var(--revealed);border-color:#7c9eae}
@@ -37,60 +37,96 @@ header .toplinks{display:flex;justify-content:center;align-items:center;flex-wra
 .case-link[hidden]{display:none}
 @media(max-width:360px){.case-tile{padding:0}.case-toggle{gap:2px;padding:3px}}
 
-.learning{margin-top:18px;text-align:left}.learning[hidden]{display:none}.learning details{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:13px 16px}.learning summary{font-size:16px;cursor:pointer;font-weight:700}.learning h3{font-size:16px;margin:16px 0 6px}.learning li{margin:5px 0}.learning ul{padding-left:21px;margin:8px 0}
-.metrics{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}.metrics th,.metrics td{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left}.metrics th:last-child,.metrics td:last-child{text-align:right;white-space:nowrap}.metrics tfoot td{border:0}
+.learning{margin-top:18px;text-align:left}.learning[hidden]{display:none}.learning details{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:13px 16px}.learning summary{font-size:1rem;cursor:pointer;font-weight:700}.learning h3{font-size:1rem;margin:16px 0 6px}.learning li{margin:5px 0}.learning ul{padding-left:21px;margin:8px 0}
+.metrics{border-collapse:collapse;width:100%;font-size:0.9375rem;line-height:1.4}.metrics th,.metrics td{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left}.metrics th:last-child,.metrics td:last-child{text-align:right;white-space:nowrap}.metrics tfoot td{border:0}
 .case-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}.case-nav .control{display:inline-block;text-decoration:none}.case-cue{font-weight:650}
 
 /* Cabeçalho compartilhado, hierarquia de páginas e navegação responsiva. */
 .site-header{margin:0 0 clamp(17px,3vw,27px);background:#f7fafb;border:1px solid #b1c7d2;border-radius:15px;overflow:hidden;box-shadow:0 4px 14px #183b5010;text-align:left}
 .brand-bar{display:flex;align-items:center;background:#244e64;padding:14px clamp(12px,3vw,22px)}
-.brand{display:inline-flex;align-items:center;gap:11px;color:#f5fafc;text-decoration:none;font-size:clamp(17px,4vw,21px);font-weight:700;line-height:1.2;letter-spacing:-.02em;min-width:0}
+.brand{display:inline-flex;align-items:center;gap:11px;color:#f5fafc;text-decoration:none;font-size:clamp(1.0625rem,0.53125rem + 2vw,1.3125rem);font-weight:700;line-height:1.2;letter-spacing:-.02em;min-width:0}
 .brand-mark{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;width:30px;height:30px;flex-shrink:0;transform:rotate(-5deg)}
 .brand-mark i{background:#a9cbdc;border-radius:1.5px}.brand-mark i:nth-child(5){background:#f6fbfe}.brand-mark i:nth-child(3n){background:#73a4bd}
 .site-header .toplinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:6px 8px;align-items:stretch}
-.site-header .toplinks .control{display:flex;align-items:center;justify-content:center;min-height:43px;padding:7px 4px;border:1px solid transparent;background:transparent;border-radius:7px;font-size:clamp(12px,2.9vw,14px);font-weight:600;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:normal}
+.site-header .toplinks .control{display:flex;align-items:center;justify-content:center;min-height:43px;padding:7px 4px;border:1px solid transparent;background:transparent;border-radius:7px;font-size:clamp(0.75rem,0.375rem + 1.45vw,0.875rem);font-weight:600;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:normal}
 .site-header .toplinks .control[aria-current]{background:#dcebf2;border-color:#c1d6e0;color:#17435a;font-weight:700}
 .brand:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:3px}
 .page-heading{text-align:left;margin-bottom:18px}
-.page-heading h1{font-size:clamp(23px,5.4vw,34px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:break-word;margin:0 0 7px;font-weight:760}
-.page-heading .subtitle{font-size:clamp(14px,3.6vw,16px);line-height:1.45;margin:0;max-width:65ch}
-.context-path{display:block;font-size:14px;font-weight:600;line-height:1.35;margin:0 0 9px}.context-path[hidden]{display:none}.context-path a{color:#245b75;text-decoration:underline;text-underline-offset:3px}
-#actions{margin:0 0 13px;gap:8px;align-items:stretch}#actions .control{min-height:42px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.25;padding:8px 11px}#actions #reset{background:#315c72;color:#fff;border-color:#315c72}#actions #reset:hover{background:#244e64}
-.info-page .case-nav{margin:0;align-items:center}.info-page nav.case-nav{margin:0 0 14px}.info-page .case-nav .control{display:flex;align-items:center;min-height:42px;font-size:14px;color:var(--ink);line-height:1.25}
+.page-heading h1{font-size:clamp(1.4375rem,0.71875rem + 2.7vw,2.125rem);line-height:1.15;letter-spacing:-.035em;overflow-wrap:break-word;margin:0 0 7px;font-weight:760}
+.page-heading .subtitle{font-size:clamp(0.875rem,0.4375rem + 1.8vw,1rem);line-height:1.45;margin:0;max-width:65ch}
+.context-path{display:block;font-size:0.875rem;font-weight:600;line-height:1.35;margin:0 0 9px}.context-path[hidden]{display:none}.context-path a{color:#245b75;text-decoration:underline;text-underline-offset:3px}
+#actions{margin:0 0 13px;gap:8px;align-items:stretch}#actions .control{min-height:42px;display:flex;align-items:center;justify-content:center;font-size:0.875rem;line-height:1.25;padding:8px 11px}#actions #reset{background:#315c72;color:#fff;border-color:#315c72}#actions #reset:hover{background:#244e64}
+.info-page .case-nav{margin:0;align-items:center}.info-page nav.case-nav{margin:0 0 14px}.info-page .case-nav .control{display:flex;align-items:center;min-height:42px;font-size:0.875rem;color:var(--ink);line-height:1.25}
 @media(hover:hover){.site-header .toplinks .control:hover{background:#e6f0f4;border-color:#c5dae4}}
-@media(max-width:380px){.site-header{border-radius:12px;margin-bottom:17px}.brand-bar{padding:11px 12px}.brand-mark{width:26px;height:26px}.site-header .toplinks{padding:5px 4px;gap:2px;grid-template-columns:.82fr 1fr 1fr 1.25fr}.site-header .toplinks .control{font-size:12px;padding:5px 2px}.page-heading{margin-bottom:13px}#actions .control{font-size:13px;padding:8px}}
+@media(max-width:380px){.site-header{border-radius:12px;margin-bottom:17px}.brand-bar{padding:11px 12px}.brand-mark{width:26px;height:26px}.site-header .toplinks{padding:5px 4px;gap:2px;grid-template-columns:.82fr 1fr 1fr 1.25fr}.site-header .toplinks .control{font-size:0.75rem;padding:5px 2px}.page-heading{margin-bottom:13px}#actions .control{font-size:0.8125rem;padding:8px}}
 @media(max-width:320px){.site-header .toplinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.case-intro{margin-top:0!important}.case-intro .case-cue{font-size:14px;color:var(--muted);margin-bottom:16px}
+.case-intro{margin-top:0!important}.case-intro .case-cue{font-size:0.875rem;color:var(--muted);margin-bottom:16px}
 .case-section{margin:0;padding:15px 0;border-top:1px solid var(--border)}
-.case-section h3{margin:0 0 6px;font-size:17px}.case-section p{margin:0;line-height:1.6}
+.case-section h3{margin:0 0 6px;font-size:1.0625rem}.case-section p{margin:0;line-height:1.6}
 .case-discussion{margin:12px 0}.case-discussion-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.case-discussion-head h2{margin:0;font-size:21px}.case-discussion-head .control{font-size:14px;min-height:42px;color:var(--ink);font-weight:650}
+.case-discussion-head h2{margin:0;font-size:1.3125rem}.case-discussion-head .control{font-size:0.875rem;min-height:42px;color:var(--ink);font-weight:650}
 .case-discussion details{border:1px solid var(--border);border-radius:9px;background:#f7fafb;margin:8px 0}
 .case-discussion summary{cursor:pointer;padding:14px 15px;font-weight:700;color:var(--ink);line-height:1.35}
 .case-discussion details[open] summary{border-bottom:1px solid var(--border);background:#e5eff4;border-radius:8px 8px 0 0}
 .case-discussion details p{padding:13px 15px;margin:0;line-height:1.6}
 .case-ref details summary{font-weight:700;cursor:pointer}.case-ref a{overflow-wrap:anywhere}.case-ref .meta{margin-top:14px}
-.case-education{font-size:13px!important;color:var(--muted)!important;margin-top:16px!important}
+.case-education{font-size:0.8125rem!important;color:var(--muted)!important;margin-top:16px!important}
 @media(max-width:480px){.case-discussion-head .control{width:100%}.case-discussion summary{padding:12px}}
 
 /* Atividade de aprendizagem ativa, antes da discussão clínica. */
-.quiz{margin:12px 0}.quiz-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}.quiz-head h2{font-size:21px;margin:0}.quiz-progress{font-size:14px!important;font-weight:650;color:var(--muted)!important;margin:6px 0 0!important}.quiz-head .control{min-height:42px;font-size:14px}
-.quiz-question{margin:17px 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--border);min-width:0}.quiz-question legend{float:left;width:100%;font-size:16px;line-height:1.45;font-weight:750;color:var(--ink);padding:0 0 10px}.quiz-question legend span{display:block;color:var(--muted);font-size:13px;font-weight:650;margin:0 0 5px}
+.quiz{margin:12px 0}.quiz-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}.quiz-head h2{font-size:1.3125rem;margin:0}.quiz-progress{font-size:0.875rem!important;font-weight:650;color:var(--muted)!important;margin:6px 0 0!important}.quiz-head .control{min-height:42px;font-size:0.875rem}
+.quiz-question{margin:17px 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--border);min-width:0}.quiz-question legend{float:left;width:100%;font-size:1rem;line-height:1.45;font-weight:750;color:var(--ink);padding:0 0 10px}.quiz-question legend span{display:block;color:var(--muted);font-size:0.8125rem;font-weight:650;margin:0 0 5px}
 .quiz-options{clear:both;display:grid;gap:7px}
-.quiz-choice{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;min-height:46px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;line-height:1.45;font-size:16px;overflow-wrap:anywhere}
+.quiz-choice{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;min-height:46px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;line-height:1.45;font-size:1rem;overflow-wrap:anywhere}
 .quiz-choice input{flex:0 0 18px;width:18px;height:18px;margin:3px 0 0;accent-color:#315c72}.quiz-choice:focus-within{outline:2px solid #537f93;outline-offset:1px}.quiz-choice.is-correct{background:#e3f1e8;border-color:#47805c}.quiz-choice.is-incorrect{background:#fbece9;border-color:#b26a53}.quiz-choice.answered{cursor:default}.quiz-choice:has(input:checked):not(.answered){border-color:#507f94;background:#e6f0f4}
-.quiz-confirm{margin-top:10px;min-height:44px;font-size:14px;font-weight:700;background:#315c72;color:white;border-color:#315c72}.quiz-confirm:disabled,.quiz-confirm:disabled:hover{cursor:default;opacity:1;background:#d9e5eb;border-color:#adc3ce;color:#526977}.quiz-confirm:not(:disabled):hover{background:#244e64}
-.quiz-feedback{margin:12px 0 0;padding:12px;border-left:4px solid #527b90;background:#e8f1f5;border-radius:5px;line-height:1.5}.quiz-feedback[hidden]{display:none}.quiz-feedback.correct{background:#e4f1e8;border-color:#47805c}.quiz-feedback.incorrect{background:#fbece9;border-color:#ad674d}.quiz-feedback p{margin:5px 0 0}.quiz-feedback strong{display:block;font-size:15px}.quiz-feedback .answer{font-weight:650}
-@media(max-width:480px){.quiz-head .control{width:100%}.quiz-choice{font-size:15px;padding:10px}.quiz-confirm{width:100%}.quiz-question legend{font-size:16px}}
+.quiz-confirm{margin-top:10px;min-height:44px;font-size:0.875rem;font-weight:700;background:#315c72;color:white;border-color:#315c72}.quiz-confirm:disabled,.quiz-confirm:disabled:hover{cursor:default;opacity:1;background:#d9e5eb;border-color:#adc3ce;color:#415966}.quiz-confirm:not(:disabled):hover{background:#244e64}
+.quiz-feedback{margin:12px 0 0;padding:12px;border-left:4px solid #527b90;background:#e8f1f5;border-radius:5px;line-height:1.5}.quiz-feedback[hidden]{display:none}.quiz-feedback.correct{background:#e4f1e8;border-color:#47805c}.quiz-feedback.incorrect{background:#fbece9;border-color:#ad674d}.quiz-feedback p{margin:5px 0 0}.quiz-feedback strong{display:block;font-size:0.9375rem}.quiz-feedback .answer{font-weight:650}
+@media(max-width:480px){.quiz-head .control{width:100%}.quiz-choice{font-size:0.9375rem;padding:10px}.quiz-confirm{width:100%}.quiz-question legend{font-size:1rem}}
 /* Exames e referência visual */ 
-.exam-report{clear:both;border:1px solid #b8cbd6;border-radius:10px;background:#f2f7fa;padding:14px;margin:7px 0 12px;line-height:1.55}.exam-report h3{margin:5px 0 6px;font-size:17px}.exam-report p{margin:0}.exam-report .meta{margin-top:8px;font-size:12px}.exam-label{display:block;font-size:11px;font-weight:750;letter-spacing:.06em;color:#365d71}.visual-panel summary{font-weight:700;cursor:pointer;min-height:42px;padding:9px 0}.visual-panel .quiz{padding:0;background:transparent;border:0;box-shadow:none}.clinical-figure{margin:12px 0;overflow:hidden}.clinical-figure img{display:block;max-width:100%;max-height:540px;width:auto;height:auto;margin:0 auto;border-radius:8px}.clinical-figure img[hidden]{display:none}.clinical-figure figcaption{font-size:13px;color:var(--muted);padding:10px 0;overflow-wrap:anywhere}.clinical-figure figcaption p{font-size:13px;margin:0 0 5px}.visual-warning{background:#fef3e6;border-radius:7px;padding:9px 12px;font-size:14px}.visual-panel .meta{font-size:13px}
+.exam-report{clear:both;border:1px solid #b8cbd6;border-radius:10px;background:#f2f7fa;padding:14px;margin:7px 0 12px;line-height:1.55}.exam-report h3{margin:5px 0 6px;font-size:1.0625rem}.exam-report p{margin:0}.exam-report .meta{margin-top:8px;font-size:0.75rem}.exam-label{display:block;font-size:0.6875rem;font-weight:750;letter-spacing:.06em;color:#365d71}.visual-panel summary{font-weight:700;cursor:pointer;min-height:42px;padding:9px 0}.visual-panel .quiz{padding:0;background:transparent;border:0;box-shadow:none}.clinical-figure{margin:12px 0;overflow:hidden}.clinical-figure img{display:block;max-width:100%;max-height:540px;width:auto;height:auto;margin:0 auto;border-radius:8px}.clinical-figure img[hidden]{display:none}.clinical-figure figcaption{font-size:0.8125rem;color:var(--muted);padding:10px 0;overflow-wrap:anywhere}.clinical-figure figcaption p{font-size:0.8125rem;margin:0 0 5px}.visual-warning{background:#fef3e6;border-radius:7px;padding:9px 12px;font-size:0.875rem}.visual-panel .meta{font-size:0.8125rem}
 .learning details,.case-ref details{padding-block:0}
 .learning summary,.case-ref details summary,.visual-panel summary{min-height:44px;padding-block:11px;line-height:1.4;overflow-wrap:anywhere}
 .learning details[open],.case-ref details[open]{padding-bottom:12px}
+
+/* Acessibilidade, leitura ampliada e navegação por teclado */
+:root{--muted:#364f5f;--border:#567386}
+body{overflow-wrap:anywhere}
+.skip{position:absolute;top:8px;left:8px;z-index:2;background:white;color:#153e53;padding:12px;max-width:calc(100% - 16px);transform:translateY(-160%)}
+.skip:focus{transform:none}
+.sr-only{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+main :focus-visible,main .control:focus-visible,main .tile:focus-visible,main .case-toggle:focus-visible,main .case-link:focus-visible,.skip:focus-visible,.quiz-choice:focus-within{outline:3px solid #073950;outline-offset:2px;box-shadow:0 0 0 3px white}
+main .brand:focus-visible{outline-color:white;box-shadow:none}
+main .case-toggle:focus-visible,main .case-link:focus-visible{outline-offset:-4px;box-shadow:none}
+:focus{scroll-margin-block:1rem}
+.site-header,.clinical-figure{overflow:visible}
+.brand-bar{border-radius:14px 14px 0 0}
+.site-header .toplinks .control{overflow-wrap:anywhere;min-height:44px}
+.site-header .toplinks .control[aria-current]{text-decoration:underline;text-underline-offset:.2em}
+.site-header .toplinks{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:34rem){.site-header .toplinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#actions{flex-wrap:wrap}
+#actions .control,.case-nav .control,.quiz-head .control,.case-discussion-head .control,.tile,.case-tile.revealed,.quiz-choice,.case-link{border-color:#567386}
+.control,.case-nav,.quiz-choice span,.quiz-head>div,.brand span,.case-discussion-head>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.control{white-space:normal}
+.grid .tile,.case-toggle,.mnemonic,.case-link{line-height:1.35}
+.metrics{table-layout:fixed}.metrics th:first-child{width:58%}.metrics td:last-child,.metrics th:last-child{white-space:normal}
+.info-page a:not(.control),.context-link{display:inline-block;min-height:24px;max-width:100%;text-decoration:underline;text-underline-offset:.15em}
+.quiz-options{grid-template-columns:minmax(0,1fr)}
+.quiz-choice input:not(:disabled){outline:1px solid #456476;outline-offset:1px;border-radius:50%}
+.quiz-choice:has(input:checked){box-shadow:inset 0 0 0 2px #274e63}
+.quiz-question legend .question-text{font-size:1rem;color:var(--ink);font-weight:600}
+.quiz-feedback:focus{outline:3px solid #073950;outline-offset:2px}
+.info-page .image-description{font-size:1rem;line-height:1.55;color:var(--ink)}
+@media(forced-colors:active){main :focus-visible,.quiz-choice:focus-within,main .brand:focus-visible{outline:3px solid Highlight!important}.quiz-choice:has(input:checked){border:3px solid Highlight}}
+.info-page a[hidden]{display:none}
+.info-page .visual-image-link{display:block}
+.info-page .visual-image-link[hidden]{display:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#title">Ir para o conteúdo principal</a>
+<div id="notice" class="sr-only" role="status" aria-atomic="true"></div>
 <main>
 <header class="site-header">
 <div class="brand-bar"><a href="#" class="brand" aria-label="Cubo Vascular Mágico, página inicial"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Cubo Vascular Mágico</span></a></div>
@@ -103,7 +139,7 @@ header .toplinks{display:flex;justify-content:center;align-items:center;flex-wra
 </header>
 <div class="page-heading">
 <nav id="context-path" class="context-path" aria-label="Tema atual" hidden></nav>
-<h1 id="title">Doenças vasculares</h1>
+<h1 id="title" tabindex="-1">Doenças vasculares</h1>
 <p class="subtitle" id="instructions">Selecione um tema vascular para explorar seus cenários clínicos.</p>
 </div>
 <nav id="actions" aria-label="Ações dos cenários" hidden><a class="control" href="#">Todos os temas</a><button class="control" type="button" id="reset">Mostrar cenários</button></nav>
@@ -111,6 +147,7 @@ header .toplinks{display:flex;justify-content:center;align-items:center;flex-wra
 <section id="learning" class="learning" hidden></section>
 <section id="case-page" class="info-page" hidden></section>
 <section id="como-usar" class="info-page" hidden>
+<article><h2>Como navegar pelo teclado</h2><p>Pressione Tab para ir ao próximo controle ou Shift e Tab para voltar. No início da página, use “Ir para o conteúdo principal” para pular o menu. Pressione Enter para abrir um link. Nos cartões de cenário, use Enter ou espaço para revelar a pista. Depois, pressione Tab para chegar a “Ver caso”.</p><p>Nas questões, use as setas para mudar de alternativa e Tab para chegar a “Confirmar resposta”. A correção recebe o foco. A descrição de cada imagem está disponível no exercício visual.</p></article>
 <article><h2>Como estudar com o Cubo</h2>
 <ol>
 <li>Na página inicial, escolha uma das nove doenças vasculares.</li>
@@ -121,9 +158,10 @@ header .toplinks{display:flex;justify-content:center;align-items:center;flex-wra
 <li>Use “Mostrar cenários” para restaurar todos os cartões e “Todos os temas” ou “Início” para escolher outra doença.</li>
 </ol><p>Os nomes são fictícios e respeitosos. A pista associa o nome ao conceito clínico, sem reduzir a pessoa à sua doença. Ela é um recurso de memorização, não um critério diagnóstico.</p></article>
 <article><h2>Como aprofundar cada caso</h2><p>Leia a história e o exame físico, responda à questão de raciocínio, à decisão clínica simulada e interprete o resultado do exame complementar. Confirme cada resposta para ver a correção comentada. Você pode refazer a atividade ou consultar a discussão clínica. Abra também o exercício visual do tema para observar a imagem clínica ou a ilustração licenciada e responder à questão de interpretação. Cada tema apresenta uma referência independente, não relacionada ao paciente fictício. As respostas são mantidas enquanto você navega na mesma sessão da página e são apagadas ao recarregar o site. Consulte as referências do tema no final do caso.</p><p>Consulte o roteiro <a href="https://usinadepesquisa.com/vascular/" target="_blank" rel="noopener noreferrer">Vascular: Estruturando e Sistematizando a Realidade</a> para orientar a elaboração do caso.</p><p>Os cartões são recursos de memorização e não substituem a avaliação clínica, as diretrizes ou a supervisão docente.</p></article>
-<article><h2>O Cubo em números</h2><table class="metrics"><thead><tr><th scope="col">Indicador</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td>Temas vasculares</td><td>9</td></tr><tr><td>Cenários clínicos revisados</td><td>81</td></tr><tr><td>Nomes fictícios distintos</td><td>81</td></tr><tr><td>Pistas mnemônicas</td><td>81</td></tr><tr><td>Interações dos cartões testadas</td><td>81</td></tr><tr><td>Páginas individuais dos cenários</td><td>81</td></tr><tr><td>Objetivos de aprendizagem</td><td>27</td></tr><tr><td>Competências do médico generalista</td><td>27</td></tr><tr><td>Créditos</td><td>2000-2026</td></tr><tr><td>Casos clínicos estruturados</td><td>81</td></tr><tr><td>Seções clínicas</td><td>567</td></tr><tr><td>Atividades interativas</td><td>81</td></tr><tr><td>Questões de raciocínio clínico</td><td>81</td></tr><tr><td>Decisões clínicas simuladas</td><td>81</td></tr><tr><td>Resultados complementares simulados</td><td>81</td></tr><tr><td>Questões de interpretação de exames</td><td>81</td></tr><tr><td>Referências visuais (6 clínicas e 3 ilustrações)</td><td>9</td></tr><tr><td>Questões visuais distintas</td><td>9</td></tr><tr><td>Questões com feedback distintas</td><td>252</td></tr><tr><td>Versão publicada</td><td>10</td></tr></tbody></table><p>Foram preservados o fundo azul fosco, a grade de três colunas e três linhas. Os cartões permanecem quadrados quando o texto cabe e crescem juntos em cada linha quando necessário. Os testes funcionais não substituem a validação em dispositivos físicos. As 81 páginas individuais contêm os casos clínicos fictícios estruturados em sete seções; a validação docente permanece pendente.</p></article></section>
+<article><h2>O Cubo em números</h2><table class="metrics" aria-label="O Cubo em números"><thead><tr><th scope="col">Indicador</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td>Temas vasculares</td><td>9</td></tr><tr><td>Cenários clínicos revisados</td><td>81</td></tr><tr><td>Nomes fictícios distintos</td><td>81</td></tr><tr><td>Pistas mnemônicas</td><td>81</td></tr><tr><td>Interações dos cartões testadas</td><td>81</td></tr><tr><td>Páginas individuais dos cenários</td><td>81</td></tr><tr><td>Objetivos de aprendizagem</td><td>27</td></tr><tr><td>Competências do médico generalista</td><td>27</td></tr><tr><td>Créditos</td><td>2000-2026</td></tr><tr><td>Casos clínicos estruturados</td><td>81</td></tr><tr><td>Seções clínicas</td><td>567</td></tr><tr><td>Atividades interativas</td><td>81</td></tr><tr><td>Questões de raciocínio clínico</td><td>81</td></tr><tr><td>Decisões clínicas simuladas</td><td>81</td></tr><tr><td>Resultados complementares simulados</td><td>81</td></tr><tr><td>Questões de interpretação de exames</td><td>81</td></tr><tr><td>Referências visuais (6 clínicas e 3 ilustrações)</td><td>9</td></tr><tr><td>Questões visuais distintas</td><td>9</td></tr><tr><td>Questões com feedback distintas</td><td>252</td></tr><tr><td>Versão publicada</td><td>11</td></tr></tbody></table><p>Foram preservados o fundo azul fosco, a grade de três colunas e três linhas. Os cartões permanecem quadrados quando o texto cabe e crescem juntos em cada linha quando necessário. Os testes funcionais não substituem a validação em dispositivos físicos. As 81 páginas individuais contêm os casos clínicos fictícios estruturados em sete seções; a validação docente permanece pendente.</p></article></section>
 <section id="historico" class="info-page" hidden>
-<article><p class="meta">Terça-feira, 22/12/2026 · Versão 10 · Atual</p><h2>Leitura e toque em telas pequenas</h2><ul><li>Ampliamos os títulos, as pistas mnemônicas e o texto de “Ver caso”.</li><li>Os cartões da mesma linha crescem juntos para acomodar o texto, sem hifenização automática.</li><li>“Ver caso” e os títulos expansíveis têm área de toque de pelo menos 44 px de altura.</li></ul></article>
+<article><p class="meta">Terça-feira, 22/12/2026 · Versão 11 · Atual</p><h2>Acessibilidade do Cubo</h2><p>Adicionamos um atalho para o conteúdo, foco visível, descrições das nove imagens e avisos para leitores de tela. Separamos as alternativas dos exercícios clínicos e visuais e ajustamos o contraste e a quebra de texto.</p></article>
+<article><p class="meta">Terça-feira, 22/12/2026 · Versão 10</p><h2>Leitura e toque em telas pequenas</h2><ul><li>Ampliamos os títulos, as pistas mnemônicas e o texto de “Ver caso”.</li><li>Os cartões da mesma linha crescem juntos para acomodar o texto, sem hifenização automática.</li><li>“Ver caso” e os títulos expansíveis têm área de toque de pelo menos 44 px de altura.</li></ul></article>
 <article><p class="meta">Terça-feira, 22/12/2026 · Versão 9</p><h2>Interpretação de exames e referências visuais</h2><h3>Principais aprimoramentos</h3><ul><li>81 resultados simulados de exames e avaliações complementares, específicos de cada cenário, com questão interpretativa e feedback (243 questões de caso).</li><li>9 referências visuais licenciadas, seis imagens clínicas e três ilustrações, uma por tema, com questão e feedback independentes. As referências não representam os pacientes fictícios e têm autoria, licença e fonte original.</li><li>Acesso progressivo às fotografias clínicas, aviso de conteúdo sensível e alternativa de acesso à fonte externa.</li><li>Total de 252 questões distintas. Validação docente, revisão de imagens e testes com estudantes permanecem previstos.</li></ul></article>
 <article><p class="meta">Terça-feira, 22/12/2026 · Versão 8</p><h2>Aprendizagem ativa e decisões clínicas simuladas</h2><h3>Principais aprimoramentos</h3><ul><li>162 questões de múltipla escolha, duas por caso: 81 de raciocínio clínico e 81 de decisão clínica simulada.</li><li>Três alternativas por questão, confirmação da resposta, indicação de acerto ou erro, alternativa correta e comentário explicativo.</li><li>Contagem de acertos e de questões respondidas por caso, com opção de refazer a atividade. Respostas mantidas somente durante a sessão da página.</li><li>Atividade antes da discussão clínica, preservando acesso independente às sete seções e referências por tema.</li><li>Atualização de indicadores, Como usar e planejamento. Validação pedagógica e científica individual ainda pendente.</li></ul></article>
 <article><p class="meta">Terça-feira, 22/12/2026 · Versão 7</p><h2>Elaboração dos 81 casos clínicos</h2><h3>Principais aprimoramentos</h3><ul><li>Elaboração dos 81 casos fictícios, com sete seções cada: história clínica, exame físico, diagnóstico diferencial, investigação, conduta, prevenção e seguimento (567 seções).</li><li>Apresentação inicial da história e do exame, com revelação progressiva da discussão e controle para mostrar ou recolher todas as respostas.</li><li>Referências clínicas por tema, consultadas em 22/12/2026, e objetivos de aprendizagem e competências preservados.</li><li>Atualização dos indicadores, instruções e planejamento. Revisão clínica inicial realizada; validação docente e com estudantes ainda pendentes.</li></ul></article>
@@ -137,7 +175,7 @@ header .toplinks{display:flex;justify-content:center;align-items:center;flex-wra
 <article><h2>Referências consultadas na versão 4</h2><p>Seleção de referências para a revisão terminológica e a organização dos temas. Não substituem a consulta às diretrizes completas nem a validação de cada caso.</p><ul><li><a href="https://doi.org/10.1016/j.ejvs.2021.12.024" target="_blank" rel="noopener noreferrer">ESVS 2022: doença venosa crônica e classificação CEAP</a></li><li><a href="https://professional.heart.org/en/science-news/2024-guideline-for-the-management-of-lower-extremity-peripheral-artery-disease/top-things-to-know" target="_blank" rel="noopener noreferrer">ACC/AHA 2024: doença arterial periférica dos membros inferiores</a></li><li><a href="https://doi.org/10.1016/j.ejvs.2020.09.023" target="_blank" rel="noopener noreferrer">ESVS 2021: trombose venosa</a></li><li><a href="https://arts.units.it/retrieve/cdca834b-5bae-42e8-a10c-6411f869d2b4/PIIS1078588423008894.pdf" target="_blank" rel="noopener noreferrer">ESVS 2024: aneurismas aortoilíacos</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/39207406/" target="_blank" rel="noopener noreferrer">ISL 2023: diagnóstico e tratamento do linfedema</a></li><li><a href="https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2021/06/02/18/08/2021-guideline-for-the-prevention-of-stroke" target="_blank" rel="noopener noreferrer">AHA/ASA 2021: prevenção secundária de AVC</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/39115274/" target="_blank" rel="noopener noreferrer">Diagnóstico diferencial de úlceras de perna</a></li><li><a href="https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-Guidelines-2023.pdf" target="_blank" rel="noopener noreferrer">IWGDF 2023: pé diabético</a></li><li><a href="https://www.idsociety.org/practice-guideline/diabetic-foot-infections" target="_blank" rel="noopener noreferrer">IWGDF/IDSA 2023: infecções do pé diabético</a></li><li><a href="https://doi.org/10.1016/j.ejvs.2024.12.018" target="_blank" rel="noopener noreferrer">ESVS 2025: trauma vascular</a></li></ul></article>
 </section>
 <section id="planejamento" class="info-page" hidden>
-<article><span class="priority">Prioridade imediata</span><h2>Etapa 1: preservação e publicação</h2><ul><li>Publicar a versão atual em repositório público independente no GitHub Pages, previsto para terça-feira, 22/12/2026, condicionado à autenticação.</li><li>Manter o código-fonte, histórico de versões e links de acesso documentados.</li><li>Versão 10. Ajustes de leitura e toque implementados. Falta conferir a grade e os casos em aparelhos físicos, incluindo iPhone, Android, tablet e computador, com texto ampliado até 200%.</li></ul></article>
+<article><span class="priority">Prioridade imediata</span><h2>Etapa 1: preservação e publicação</h2><ul><li>Publicar a versão atual em repositório público independente no GitHub Pages, previsto para terça-feira, 22/12/2026, condicionado à autenticação.</li><li>Manter o código-fonte, histórico de versões e links de acesso documentados.</li><li>Versão 11. Verificar os fluxos com leitores de tela, teclado e ampliação conforme a WCAG 2.2, níveis A e AA. Falta conferir a grade e os casos em aparelhos físicos, incluindo iPhone, Android, tablet e computador, com texto ampliado até 200%.</li></ul></article>
 <article><span class="priority">Prioridade alta</span><h2>Etapa 2: revisão clínica e pedagógica</h2><ul><li>Concluído na versão 4: revisão editorial dos 81 títulos, nomes mnemônicos e distribuição dos cenários. Validação docente pendente.</li><li>Concluído na versão 5: definição de três objetivos de aprendizagem e três competências do médico generalista para cada tema (27 + 27). Validação docente pendente.</li><li>Consulta inicial a referências clínicas concluída na versão 4. Aprofundar a verificação de classificações e condutas na elaboração dos casos completos.</li></ul></article>
 <article><span class="priority">Prioridade alta</span><h2>Etapa 3: casos clínicos completos</h2><ul><li>Concluído na versão 5: criação de 81 páginas individuais, vinculadas aos cartões. Na versão 7, conteúdo estruturado desenvolvido para todas as páginas.</li><li>Concluído na versão 7: 81 casos com sete seções clínicas e revelação progressiva da discussão. Referências consultadas vinculadas aos temas.</li><li>Próximo passo: revisão docente aprofundada da precisão, adequação pedagógica e referências de cada caso, com refinamento de decisões interativas.</li></ul></article>
 <article><span class="priority">Prioridade intermediária</span><h2>Etapa 4: aprendizagem ativa</h2><ul><li>Concluído na versão 8: duas questões interativas por caso, decisão clínica simulada e feedback comentado (162 questões). Planejar exercícios adicionais de associação entre cenários e nomes.</li><li>Concluído na versão 9: incorporar 81 exercícios com resultados simulados e nove referências visuais licenciadas (seis imagens clínicas e três ilustrações). Ampliar o acervo com imagens individualizadas por cenário e revisar todas as imagens com docentes.</li><li>Oferecer modo de revisão e, quando pertinente, estações de treinamento OSCE com listas de verificação.</li></ul></article>
@@ -145,7 +183,7 @@ header .toplinks{display:flex;justify-content:center;align-items:center;flex-wra
 <p>Planejamento proposto, sujeito à revisão docente. Os itens acima ainda não foram implementados, salvo o que está registrado no histórico.</p>
 </section>
 <noscript><p>Ative o JavaScript para utilizar os cartões interativos.</p></noscript>
-<footer><p>2000-2026 © Aldemar Araujo</p><p>Versão 10 · Atualização: 22/12/2026 · Material didático</p><p class="note">Pacientes e casos fictícios. Material didático, sujeito a validação docente; não substitui protocolos assistenciais.</p></footer>
+<footer><p>2000-2026 © Aldemar Araujo</p><p>Versão 11 · Atualização: 22/12/2026 · Material didático</p><p class="note">Pacientes e casos fictícios. Material didático, sujeito a validação docente; não substitui protocolos assistenciais.</p></footer>
 </main>
 <script>
 const temas = [["ivc","Varizes e Insuficiência Venosa Crônica",[["Varizes assintomáticas (C2a)","Sra. Vera Serena","Varizes sem sintomas"],["Varizes sintomáticas (C2s)","Sr. Vicente Tarde","Peso nas pernas ao fim do dia"],["Edema de origem venosa (C3)","Sra. Edna Dias","Edema dependente"],["Alterações cutâneas da IVC (C4)","Sra. Clara Melo","Pigmentação e fibrose"],["Úlcera venosa cicatrizada (C5)","Sr. Cícero Reis","Cicatriz de úlcera"],["Úlcera venosa ativa (C6)","Sra. Valéria Lima","Ferida venosa aberta"],["Trombose venosa superficial","Sr. Teodoro Veiga","Cordão venoso doloroso"],["Sangramento de varizes","Sra. Helena Ramos","Hemorragia venosa"],["Varizes recorrentes pós-tratamento","Sr. Renato Volta","Retorno das varizes"]]],["dap","Doença Arterial Periférica (DAP)",[["DAP assintomática com ITB alterado","Sr. Ítalo Bento","Índice tornozelo-braquial"],["Claudicação intermitente","Sra. Paula Passos","Dor ao caminhar"],["Claudicação com limitação funcional","Sr. Carlos Caminho","Menor distância de marcha"],["Isquemia crônica ameaçadora: dor em repouso","Sra. Dora Noite","Dor isquêmica noturna"],["Isquemia crônica ameaçadora: úlcera arterial","Sr. Artur Pires","Ferida com hipoperfusão"],["Isquemia crônica ameaçadora: gangrena","Sra. Graça Duarte","Necrose e risco de infecção"],["Isquemia aguda sobre DAP crônica","Sra. Ágata Luz","Mudança súbita da perfusão"],["DAP aortoilíaca (síndrome de Leriche)","Sr. Lúcio Farias","Território aortoilíaco"],["Recorrência pós-revascularização","Sra. Regina Ponte","Retorno dos sintomas"]]],["tvp","Trombose Venosa Profunda (TVP)",[["TVP assintomática como achado incidental","Sr. Ivo Dias","Achado inesperado"],["TVP distal após viagem prolongada","Sra. Dina Viana","Panturrilha e imobilidade"],["TVP proximal pós-operatória","Sr. Paulo Couto","Cirurgia recente"],["TVP não provocada","Sra. Nora Valente","Sem fator precipitante evidente"],["TVP na gestação ou puerpério","Sra. Gisele Matos","Gestação e pós-parto"],["TVP associada ao câncer","Sr. Caio Neves","Neoplasia ativa"],["TVP com embolia pulmonar","Sra. Elisa Prado","Sintomas pulmonares"],["TVP iliofemoral com flegmasia cerúlea","Sr. Celso Azul","Edema grave e cianose"],["Síndrome pós-trombótica","Sra. Silvia Porto","Sequelas venosas"]]],["aneurisma","Aneurisma da Aorta Abdominal (AAA)",[["AAA assintomático em rastreamento indicado","Sr. Afonso Rios","Detecção em grupo de risco"],["AAA pequeno em vigilância","Sra. Vera Mendes","Medir e acompanhar"],["AAA com indicação de avaliação para reparo","Sr. Álvaro Maior","Diâmetro e crescimento"],["AAA sintomático não roto","Sra. Dora Avelar","Dor atribuível ao aneurisma"],["AAA com ruptura contida","Sr. Raul Costa","Ruptura sem choque inicial"],["AAA roto com instabilidade hemodinâmica","Sra. Rosa Chaves","Choque hemorrágico"],["AAA com comorbidades e alto risco operatório","Sr. Renato Alves","Risco individual do reparo"],["AAA em seguimento após reparo endovascular","Sra. Eva Ribeiro","Vigilância após EVAR"],["Endoleak após reparo endovascular do AAA","Sr. Elias Campos","Fluxo persistente no saco"]]],["linfedema","Linfedema",[["Linfedema primário congênito","Sra. Lídia Nascimento","Início desde o nascimento"],["Linfedema primário de início juvenil","Sr. Lino Júnior","Início na juventude"],["Linfedema após tratamento de câncer de mama","Sra. Bruna Mota","Membro superior"],["Linfedema após tratamento pélvico","Sr. Pedro Linhares","Drenagem linfática pélvica"],["Linfedema associado à obesidade","Sra. Olívia Luz","Sobrecarga linfática"],["Linfedema secundário à filariose","Sr. Felipe Lima","Causa parasitária"],["Linfedema com erisipela recorrente","Sra. Ester Rios","Infecções de repetição"],["Linfedema com fibrose avançada","Sr. Fábio Rocha","Endurecimento tecidual"],["Lipedema como diagnóstico diferencial","Sra. Lívia Dias","Distribuição adiposa típica"]]],["avc","Doenças Cerebrovasculares (AVC)",[["AVC isquêmico agudo","Sr. Ricardo Prado","Reconhecimento imediato"],["Ataque isquêmico transitório (AIT)","Sra. Tânia Ida","Déficit neurológico transitório"],["AVC cardioembólico com fibrilação atrial","Sr. Fábio Azevedo","Fonte embólica cardíaca"],["AVC hemorrágico intraparenquimatoso","Sra. Helena Pires","Hemorragia cerebral"],["Hemorragia subaracnoide aneurismática","Sr. César Nunes","Cefaleia súbita intensa"],["Estenose carotídea sintomática","Sra. Carla Tavares","Sintomas no território carotídeo"],["Estenose carotídea assintomática","Sr. Caio Serpa","Sem sintomas focais recentes"],["Trombose venosa cerebral","Sra. Teresa Vieira","Trombose de seios venosos"],["Dissecção arterial cervical não traumática","Sr. Davi Cervantes","Dissecção carotídea ou vertebral"]]],["ulceras","Úlceras Vasculares",[["Úlcera venosa","Sra. Vânia Medeiros","Hipertensão venosa"],["Úlcera arterial isquêmica","Sr. Alineu Pinto","Perfusão arterial reduzida"],["Úlcera mista arteriovenosa","Sra. Marina Veiga","Componentes arterial e venoso"],["Lesão por pressão (diferencial)","Sr. Paulo Sacchi","Pressão prolongada"],["Úlcera neuropática (diferencial)","Sra. Nádia Campos","Perda da sensibilidade protetora"],["Úlcera hipertensiva de Martorell","Sra. Marta Moreira","Hipertensão e dor intensa"],["Úlcera por vasculite","Sr. Valter Luz","Inflamação vascular"],["Úlcera vascular com celulite","Sra. Celina Ramos","Infecção clínica associada"],["Úlcera atípica e suspeita de neoplasia","Sr. Nelson Duarte","Ferida persistente atípica"]]],["pe-diabetico","Pé Diabético",[["Pé em risco sem lesão ativa","Sr. Pedro Santos","Prevenção e exame dos pés"],["Úlcera neuropática não infectada","Sra. Norma Silveira","Perda da sensibilidade protetora"],["Úlcera neuroisquêmica","Sr. Nilo Torres","Neuropatia e isquemia"],["Infecção moderada do pé diabético","Sra. Irene Castro","Extensão da infecção"],["Osteomielite no pé diabético","Sr. Osvaldo Reis","Infecção óssea"],["Isquemia com gangrena no pé diabético","Sra. Gabriela Nunes","Necrose e avaliação vascular"],["Infecção grave do pé diabético com sepse","Sr. Sérgio Paz","Disfunção orgânica infecciosa"],["Neuro-osteoartropatia de Charcot ativa","Sra. Carla Rocha","Pé quente e edemaciado"],["Úlcera cicatrizada e prevenção de recidiva","Sr. Rui Melo","Risco de recidiva e amputação"]]],["trauma","Trauma Vascular",[["Laceração traumática da artéria radial","Sr. Rafael Dias","Artéria do punho"],["Trauma contuso com lesão arterial femoral","Sra. Fátima Costa","Hematoma e perfusão distal"],["Lesão arterial associada a fratura","Sr. Francisco Reis","Fratura e avaliação vascular"],["Trauma penetrante com lesão arterial","Sra. Patrícia Lemos","Sinais de lesão vascular"],["Lesão traumática da veia cava inferior","Sr. Vicente Campos","Trauma abdominal"],["Síndrome compartimental pós-trauma","Sra. Célia Monteiro","Pressão compartimental"],["Lesão contusa da aorta torácica","Sr. Tomás Avelar","Trauma torácico"],["Lesão traumática da artéria vertebral","Sra. Vera Cervantes","Trauma cervical"],["Pseudoaneurisma arterial pós-trauma","Sr. Pedro Azevedo","Complicação arterial tardia"]]]];
@@ -171,48 +209,50 @@ function renderQuiz(themeKey,i,visual=false){
  const id=themeKey+'/'+(visual?'imagem':i),exam=examesCasos[themeKey][i],imgData=imagensTemas[themeKey],questions=visual?[imgData[6]]:[...perguntasCasos[themeKey][i],exam[2]];
  const state=quizState.get(id)||Array(questions.length).fill(null);quizState.set(id,state);
  const quiz=element('article',null,'quiz'),head=element('div',null,'quiz-head'),heading=element('div'),progress=element('p',null,'quiz-progress'),reset=element('button','Refazer atividade','control'),body=element('div');
- progress.setAttribute('aria-live','polite');reset.type='button';heading.append(element('h2',visual?'Interpretar a imagem':'Atividade interativa'),progress);head.append(heading,reset);
+ progress.setAttribute('aria-live','polite');reset.type='button';reset.setAttribute('aria-label',visual?'Refazer atividade visual':'Refazer atividade clínica');heading.append(element('h2',visual?'Interpretar a imagem':'Atividade interativa'),progress);head.append(heading,reset);
  quiz.append(head,element('p',visual?'Observe a imagem de referência e confirme sua interpretação.':'Responda às três questões antes de abrir a discussão clínica. A terceira apresenta os resultados simulados de um exame ou avaliação complementar. Selecione uma alternativa e confirme.'),body);
+ function inputId(j){return 'feedback-'+themeKey+'-'+(visual?'visual':i)+'-'+j}
  function score(){const n=state.filter(x=>x!==null).length,correct=state.reduce((acc,x,j)=>acc+(x===questions[j][2]?1:0),0);
  progress.textContent=n+' de '+questions.length+' respondidas · '+correct+' acerto'+(correct===1?'':'s');reset.disabled=n===0;}
  function build(){
   body.replaceChildren();
   questions.forEach(([question,options,correct,comment],j)=>{
    const field=element('fieldset',null,'quiz-question'),legend=element('legend'),type=element('span',visual?'Questão visual':(['Questão 1 · Raciocínio clínico','Questão 2 · Decisão clínica simulada','Questão 3 · Interpretação de exames'][j]));
-   legend.append(type,element('div',question));const opts=element('div',null,'quiz-options'),feedback=element('div',null,'quiz-feedback'),confirm=element('button','Confirmar resposta','control quiz-confirm');
-   feedback.hidden=true;feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');confirm.type='button';confirm.disabled=true;
+   legend.append(type,element('span',question,'question-text'));const opts=element('div',null,'quiz-options'),feedback=element('div',null,'quiz-feedback'),confirm=element('button','Confirmar resposta','control quiz-confirm');
+   feedback.hidden=true;feedback.tabIndex=-1;feedback.setAttribute('role','group');confirm.type='button';confirm.setAttribute('aria-label','Confirmar resposta. '+type.textContent);confirm.disabled=true;
    let chosen=state[j];
-   const labels=options.map((opt,k)=>{const label=element('label',null,'quiz-choice'),input=element('input');input.type='radio';input.name='quiz-'+themeKey+'-'+i+'-'+j;input.value=String(k);input.checked=chosen===k;const text=element('span',String.fromCharCode(65+k)+'. '+opt);label.append(input,text);opts.append(label);
+   const labels=options.map((opt,k)=>{const label=element('label',null,'quiz-choice'),input=element('input');input.type='radio';input.name=(visual?'visual-':'clinica-')+themeKey+'-'+i+'-'+j;input.value=String(k);input.checked=chosen===k;const text=element('span',String.fromCharCode(65+k)+'. '+opt);label.append(input,text);opts.append(label);
     input.addEventListener('change',()=>{chosen=k;confirm.disabled=false});return [label,input]});
    function review(){
     const selected=state[j];if(selected===null)return;
     labels.forEach(([label,input],k)=>{input.disabled=true;input.checked=k===selected;label.className='quiz-choice answered'+(k===correct?' is-correct':(k===selected?' is-incorrect':''))});
-    confirm.disabled=true;confirm.textContent='Resposta registrada';
+    confirm.disabled=true;confirm.textContent='Resposta registrada';confirm.removeAttribute('aria-label');
     const ok=selected===correct;feedback.className='quiz-feedback '+(ok?'correct':'incorrect');feedback.replaceChildren();
     feedback.append(element('strong',ok?'Resposta correta!':'Resposta incorreta.'));
-    feedback.append(element('p','Melhor alternativa: '+String.fromCharCode(65+correct)+'. '+options[correct],'answer'),element('p',comment));feedback.hidden=false;
+    feedback.append(element('p','Sua resposta: '+String.fromCharCode(65+selected)+'. '+options[selected]),element('p','Melhor alternativa: '+String.fromCharCode(65+correct)+'. '+options[correct],'answer'),element('p',comment));feedback.hidden=false;feedback.id=inputId(j);feedback.setAttribute('aria-labelledby',feedback.id+'-result');feedback.firstElementChild.id=feedback.id+'-result';feedback.setAttribute('aria-describedby',Array.from(feedback.children).slice(1).map((p,k)=>p.id=feedback.id+'-p'+k).join(' '))
    }
-   confirm.addEventListener('click',()=>{if(chosen===null||state[j]!==null)return;state[j]=chosen;review();score()});
+   confirm.addEventListener('click',()=>{if(chosen===null||state[j]!==null)return;state[j]=chosen;review();score();feedback.focus()});
    field.append(legend);if(!visual&&j===2){const report=element('div',null,'exam-report');report.append(element('span','RESULTADO SIMULADO','exam-label'),element('h3',exam[0]),element('p',exam[1]),element('p','Dados fictícios para interpretação, não correspondem a um laudo real.','meta'));field.append(report)}field.append(opts,confirm,feedback);body.append(field);review();
   });
   score();
  }
- reset.addEventListener('click',()=>{state.fill(null);build()});
+ reset.addEventListener('click',()=>{state.fill(null);build();body.querySelector('input').focus()});
  build();return quiz;
 }
+const descricoes={"ivc":"Dois desenhos comparam uma veia em que as válvulas se fecham e outra, dilatada, em que parte do sangue volta no sentido oposto.","dap":"A demonstração da medida do índice tornozelo-braquial mostra manguitos no braço e na região do tornozelo.","tvp":"Ultrassonografia da região da virilha com marcação do segmento femoral a ser avaliado. A imagem estática não mostra a sequência da manobra.","aneurisma":"Reconstrução da aorta abdominal com uma região de calibre aumentado em relação aos segmentos vizinhos.","linfedema":"Fotografia de membro inferior com aumento de volume à direita e alterações na superfície da pele.","avc":"Tomografia de crânio com uma área mais escura em um hemisfério do que na região correspondente do outro lado.","ulceras":"Fotografia de uma ferida aberta no membro inferior e da pele ao redor da lesão.","pe-diabetico":"Fotografia da planta do pé com uma lesão ulcerada na superfície de apoio.","trauma":"Esquema de artéria com uma abertura na parede que se comunica com uma bolsa de sangue fora do vaso."};
 function renderVisual(themeKey,i){
  const [filename,author,license,licenseurl,kind,prompt,question,graphic]=imagensTemas[themeKey];
  const panel=element('article',null,'visual-panel'),details=element('details'),summary=element('summary','Exercício visual do tema');
  details.append(summary,element('p','Exemplo independente, não pertence ao paciente fictício. A mesma referência está disponível nos nove casos deste tema.','meta'));
  if(graphic)details.append(element('p','Atenção: fotografia clínica que pode conter feridas ou alterações cutâneas.','visual-warning'));
  const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(filename),file='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(filename);
- const fig=element('figure',null,'clinical-figure'),a=link(source,null,'visual-image-link'),img=element('img'),fallback=element('p','Caso a imagem não carregue, abra a fonte original abaixo.','meta');
- a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Abrir imagem na fonte original');img.alt=kind+' de referência para exercício de interpretação';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=file;
- fallback.hidden=true;img.addEventListener('error',()=>{img.hidden=true;fallback.hidden=false});a.append(img);
+ const fig=element('figure',null,'clinical-figure'),img=element('img'),fallback=element('p','Caso a imagem não carregue, abra a fonte original abaixo.','meta');
+ img.alt=kind+' do exercício. Descrição na legenda.';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=file;
+ fallback.hidden=true;img.addEventListener('error',()=>{img.hidden=true;fallback.hidden=false});
  const caption=element('figcaption'),sourceLink=link(source,'Fonte original / ampliar','reference-link'),licenseLink=link(licenseurl,license,'reference-link');
  for(const l of [sourceLink,licenseLink]){l.target='_blank';l.rel='noopener noreferrer'}
- caption.append(element('p',kind+' · Autoria: '+author+'. Imagem apresentada sem modificações.'),sourceLink,element('span',' · '),licenseLink);
- fig.append(a,fallback,caption);details.append(element('p',prompt),fig,renderQuiz(themeKey,i,true));panel.append(details);return panel;
+ caption.append(element('p','Descrição da imagem. '+descricoes[themeKey],'image-description'),element('p',kind+' · Autoria: '+author+'. Imagem apresentada sem modificações.'),sourceLink,element('span',' · '),licenseLink);
+ const imageLink=link(source,null,'visual-image-link');imageLink.target='_blank';imageLink.rel='noopener noreferrer';imageLink.setAttribute('aria-label','Ampliar imagem na fonte original em nova aba. '+descricoes[themeKey]);imageLink.append(img);img.addEventListener('error',()=>imageLink.hidden=true);fig.append(imageLink,fallback,caption);details.append(element('p',prompt),fig,renderQuiz(themeKey,i,true));panel.append(details);return panel;
 }
 function renderCase(t,i){
  const [scenario,patient,cue]=t[2][i],panel=element('article'),nav=element('nav',null,'case-nav');
@@ -233,7 +273,7 @@ function renderCase(t,i){
  head.append(element('h2','Discussão clínica'),toggle);discussion.append(head,element('p','Após responder à atividade, compare seu raciocínio com a discussão clínica. Você também pode consultar diretamente as seções.'));
  const sections=[['Diagnóstico diferencial',diff],['Investigação',invest],['Conduta',conduct],['Prevenção',prevention],['Seguimento',followup]];
  const disclosures=sections.map(([label,body])=>{const d=element('details');d.append(element('summary',label),element('p',body));discussion.append(d);return d});
- function syncToggle(){const all=disclosures.every(d=>d.open);toggle.textContent=all?'Recolher discussão':'Mostrar discussão completa';toggle.setAttribute('aria-pressed',String(all))}
+ function syncToggle(){const all=disclosures.every(d=>d.open);toggle.textContent=all?'Recolher discussão':'Mostrar discussão completa';toggle.setAttribute('aria-expanded',String(all))}
  toggle.addEventListener('click',()=>{const open=!disclosures.every(d=>d.open);disclosures.forEach(d=>d.open=open);syncToggle()});
  disclosures.forEach(d=>d.addEventListener('toggle',syncToggle));syncToggle();
  casePage.append(discussion);
@@ -251,7 +291,7 @@ function render(){
  const isInfo=Object.hasOwn(infos,key),isCase=!!caseTema;
  document.querySelectorAll('.info-page').forEach(p=>p.hidden=p.id!==key);
  document.querySelectorAll('.toplinks a').forEach(a=>{
-  if(a.getAttribute('href')===(isInfo?'#'+key:'#'))a.setAttribute('aria-current',tema||isCase?'location':'page');else a.removeAttribute('aria-current');
+  if(!tema&&!isCase&&a.getAttribute('href')===(isInfo?'#'+key:'#'))a.setAttribute('aria-current',tema||isCase?'location':'page');else a.removeAttribute('aria-current');
  });
  grid.replaceChildren();learning.replaceChildren();casePage.replaceChildren();contextPath.replaceChildren();contextPath.hidden=true;
  grid.hidden=isInfo||isCase;learning.hidden=!tema;casePage.hidden=!isCase;actions.hidden=!tema;
@@ -265,15 +305,17 @@ function render(){
  const revealed=opened.get(tema[0])||new Set();opened.set(tema[0],revealed);
  tema[2].forEach(([cenario,paciente,pista],i)=>{
   const tile=element('div',null,'tile case-tile'),b=element('button',null,'case-toggle'),a=link(caseHref(tema[0],i),'Ver caso','case-link');
-  b.type='button';a.setAttribute('aria-label','Ver caso de '+paciente+': '+cenario);
-  function setOpen(open){b.textContent=open?paciente:cenario;if(open)b.append(element('span',pista,'mnemonic'));b.setAttribute('aria-pressed',String(open));a.hidden=!open;tile.className='tile case-tile'+(open?' revealed':'');if(open)revealed.add(i);else revealed.delete(i)}
-  b.addEventListener('click',()=>setOpen(!revealed.has(i)));b.resetCard=()=>setOpen(false);setOpen(revealed.has(i));tile.append(b,a);grid.append(tile);
+  b.type='button';a.id='caso-'+i;a.setAttribute('aria-label','Ver caso de '+paciente+': '+cenario);
+  function setOpen(open){b.textContent=open?paciente:cenario;if(open)b.append(element('span',pista,'mnemonic'));b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-controls',a.id);a.hidden=!open;tile.className='tile case-tile'+(open?' revealed':'');if(open)revealed.add(i);else revealed.delete(i)}
+  b.addEventListener('click',()=>{const show=!revealed.has(i);setOpen(show);notice.textContent=show?paciente+'. '+pista+'. Link Ver caso disponível.':cenario+'. Pista ocultada.'});b.resetCard=()=>setOpen(false);setOpen(revealed.has(i));tile.append(b,a);grid.append(tile);
  });
  learning.append(learningContent(tema[0]));
 }
-document.getElementById('reset').addEventListener('click',()=>{grid.querySelectorAll('.case-toggle').forEach(b=>b.resetCard())});
+const notice=document.getElementById('notice');
+document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();title.focus();title.scrollIntoView({block:'start'})});
+document.getElementById('reset').addEventListener('click',()=>{grid.querySelectorAll('.case-toggle').forEach(b=>b.resetCard());notice.textContent='Os nove cenários estão visíveis.'});
 history.scrollRestoration='manual';
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});render();
+window.addEventListener('hashchange',()=>{notice.textContent='';render();title.focus({preventScroll:true});window.scrollTo(0,0);title.scrollIntoView({block:'nearest'})});render();
 </script>
 </body>
 </html>
