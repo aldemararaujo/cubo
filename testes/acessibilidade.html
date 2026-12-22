@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de acessibilidade • Cubo Vascular Mágico</title>
+<style>body{max-width:48rem;margin:2rem auto;padding:1rem;font:1rem/1.6 system-ui;color:#163948}button{padding:.75rem;font:inherit;background:#153f55;color:white;border-radius:.4rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}iframe{position:fixed;left:-5000px;top:0;height:800px;border:none}button:focus-visible{outline:3px solid #163948;outline-offset:3px}</style>
+<main><h1>Teste de acessibilidade do Cubo</h1><p>O teste percorre o Cubo em uma janela de teste isolada. Verifica o leiaute, os controles e os exercícios. Não grava nem envia respostas. A análise automática não comprova conformidade com a WCAG.</p><button id="run">Executar testes</button><p role="status" id="state">Aguardando início.</p><pre id="log"></pre></main>
+<script>
+const start=document.querySelector('button'),statusEl=document.querySelector('#state'),out=document.querySelector('#log');
+start.onclick=async()=>{
+start.disabled=true;out.textContent='';statusEl.textContent='Carregando…';
+const f=document.createElement('iframe');f.inert=true;f.title='Ambiente de teste';f.tabIndex=-1;
+try{
+const loaded=new Promise(r=>f.onload=r);f.src='../index.html?teste='+Date.now();document.body.append(f);await loaded;
+const d=f.contentDocument,w=f.contentWindow,$=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
+const style=d.createElement('style');d.head.append(style);
+const cases=[],themes=all('#grid a').map(a=>a.hash),issues=new Map(),results=[];
+if(themes.length!==9)throw Error('Grade inicial indisponível');
+const ver=$('footer').innerText.match(/Versão [0-9]+/)[0];
+let route='',mode='',count=0,checks=0,answers=0,minimum=30;
+function flag(msg){let key=mode+' '+msg;if(!issues.has(key))issues.set(key,[0,route]);issues.get(key)[0]++}
+async function go(hash){route=hash||'Início';if(w.location.hash!==hash)await new Promise(resolve=>{w.addEventListener('hashchange',resolve,{once:true});w.location.replace(hash||'#')})}
+function L(s){const values=s.match(/[\d.]+/g).slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return values[0]*.2126+values[1]*.7152+values[2]*.0722}
+function inspect(){
+count++;const root=d.documentElement;
+if(root.scrollWidth>root.clientWidth+1)flag('Rolagem horizontal');
+const ids=all('[id]').map(e=>e.id);if(new Set(ids).size!==ids.length)flag('ID repetido');
+for(const e of all('main *:not(br):not(script)')){
+if(!e.offsetWidth||!e.offsetHeight||e.matches('input, img, .brand-mark, i')||e.closest('details:not([open])')&&!e.matches('summary,details'))continue;
+const css=w.getComputedStyle(e),box=e.getBoundingClientRect();
+if(box.left< -1||box.right>root.clientWidth+1)flag('Fora da largura '+e.tagName+'.'+e.className);
+if(e.clientWidth&&e.scrollWidth>e.clientWidth+2||e.clientHeight&&e.scrollHeight>e.clientHeight+2&&css.overflowY==='hidden')flag('Excesso interno '+e.tagName+'.'+e.className);
+if(e.matches('button:not(:disabled),a,summary,.quiz-choice')&&(box.width<24||box.height<24))flag('Alvo pequeno '+e.tagName+'.'+e.className);
+if(e.matches('a,button,summary')&&!e.textContent.trim()&&!e.getAttribute('aria-label'))flag('Sem nome');
+if(mode==='Padrão'&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){
+let bg=css.backgroundColor,k=e;while(bg==='rgba(0, 0, 0, 0)'&&k.parentElement){k=k.parentElement;bg=w.getComputedStyle(k).backgroundColor}
+const x=L(css.color),y=L(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);checks++;minimum=Math.min(ratio,minimum);if(ratio<4.5)flag('Contraste '+e.tagName+'.'+e.className)
+}
+}
+}
+for(const [label,width,rules] of [['Padrão',1280,''],['Tablet',768,''],['Retrato',320,''],['Texto 200%',360,'html{font-size:200%!important}'],['Espaçamento',320,'*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}'],['Paisagem',740,'']]){
+mode=label;f.width=width;f.height=width===740?360:800;style.textContent=rules;statusEl.textContent=ver+' · '+mode;
+await go('');inspect();for(const h of ['#como-usar','#historico','#planejamento']){await go(h);inspect()}
+for(const h of themes){await go(h);$('#reset').click();inspect();all('.case-toggle').forEach(b=>b.click());inspect();if(label==='Padrão')cases.push(...all('.case-link').map(a=>a.hash))}
+if(new Set(cases).size!==81)throw Error('Número inesperado de casos');
+for(const h of cases){await go(h);all('#case-page details').forEach(e=>e.open=true);
+const fields=all('fieldset');if(fields.length!==4||new Set(fields.map(e=>e.querySelector('input').name)).size!==4)flag('Grupos de opções');
+if(!$('.image-description')?.textContent.trim())flag('Descrição ausente');
+if(label==='Padrão'){for(const q of all('.quiz')){const reset=q.querySelector('button');if(!reset.disabled)reset.click()}
+for(const field of fields){field.querySelector('input').click();field.querySelector('.quiz-confirm').click();if(field.querySelector('.quiz-feedback').hidden)flag('Falha na confirmação');else answers++}}
+inspect()}
+results.push(label+' '+width+' px, '+root.clientWidth+' px úteis, '+w.getComputedStyle($('html')).fontSize+' na raiz');out.textContent=results.join('\n');
+}
+statusEl.textContent=ver+' · Testes concluídos. '+count+' estados, '+answers+' respostas, '+checks+' contrastes, mínimo '+minimum.toFixed(2)+':1. '+issues.size+' tipos de alerta.';
+out.textContent+='\n'+[...issues].map(([key,[n,h]])=>key+' × '+n+' em '+h).join('\n')
+}catch(err){statusEl.textContent='Teste interrompido. '+err.message}finally{f.remove();start.disabled=false}
+}
+</script></html>
