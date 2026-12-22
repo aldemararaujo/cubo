@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auditoria de acessibilidade | Cubo Vascular Mágico</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e2edf3;color:#17394b;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:52rem;margin:auto;padding:clamp(12px,4vw,32px)}a{display:inline-block;color:#11465f;text-underline-offset:.18em;min-height:44px;padding:.6rem .25rem;max-width:100%}a:focus-visible{outline:3px solid #053755;outline-offset:2px}h1,h2,h3{line-height:1.25}h1{font-size:1.9rem}h2{font-size:1.4rem;margin-top:1.6em}h3{font-size:1.1rem;margin:.2em 0 .5em}section,li{background:#fff;padding:1rem;border-radius:.65rem;margin-bottom:.75rem}section p:last-child,li p{margin-bottom:0}ul{padding:0;list-style:none}li{border-inline-start:5px solid #17614c}li.P{border-color:#995008}li.P strong{color:#783d02}li.N{border-color:#546777}li.V strong{color:#145340}nav{display:flex;gap:.5rem;flex-wrap:wrap}nav a{background:#fff;border:1px solid #48687a;padding:.65rem;border-radius:.5rem}p{margin:.55rem 0}
+</style></head><body><main>
+<a href="./">Voltar ao Cubo Vascular Mágico</a>
+<h1>Auditoria de acessibilidade</h1>
+<p>Versão 12 · Terça-feira, 22/12/2026 · WCAG 2.2 · Níveis A e AA</p>
+<section><h2 style="margin-top:0">Resultado da revisão</h2>
+<p>Foram examinados 55 critérios, 31 de nível A e 24 de nível AA. Há 24 verificados no escopo dos testes, 17 não aplicáveis e 14 com validação parcial.</p>
+<p><strong>A conformidade integral com o nível AA permanece em aberto.</strong> Um resultado sem alertas automáticos cobre apenas as condições medidas. As verificações parciais exigem avaliação complementar.</p></section>
+<nav aria-label="Seções do relatório"><a href="#testes">Testes</a><a href="#pendencias">Pendências</a><a href="#criterios">55 critérios</a></nav>
+<h2 id="testes">Escopo e evidências</h2>
+<p>O escopo é o aplicativo de estudo, do início à discussão e ao reinício da atividade. A revisão inclui o código compartilhado pelo Sites e GitHub Pages. A bateria de leiaute roda no GitHub Pages no Chrome para computador. A página de testes, este relatório e os sites externos não integram a contagem de rotas.</p>
+<p>Em cada configuração foram avaliados o início, três páginas informativas, nove temas em dois estados e 81 casos com seções abertas. São 103 estados por configuração. As 324 confirmações simuladas incluem três questões clínicas e uma visual por caso. A questão visual se repete no tema.</p>
+<p>Janelas de 1280, 768, 740 e 320 px de largura, incluindo 740 × 360 px. Em 320 px foram feitos ensaios adicionais com fonte raiz de 32 px e, separadamente, com os quatro ajustes de espaçamento do critério 1.4.12. A barra de rolagem reservou 15 px de largura.</p>
+<p>Na versão 11, o resumo expansível dos objetivos ficou abaixo de 24 px em 81 casos em três configurações. Ajustamos a altura mínima para 44 px. A versão 12 também ganhou um índice por tema, unidades relativas para ampliação e identificação explícita dos controles.</p>
+<section><h3>Resultados da versão 12</h3><p>O ensaio em Chrome chegou à configuração de paisagem, mas a conexão expirou antes da leitura do balanço final. Os totais consolidados de contraste, refluxo, espaçamento e alvos da versão 12 não foram confirmados. Na amostra de teclado, o índice abriu o caso e o título de objetivos mediu 47 px. A simulação local verificou as 324 confirmações e o retorno do foco ao refazer. Na versão 11, o teste anterior completou 618 estados e registrou contraste mínimo de 5,75 para 1 em 9.500 medições de texto.</p></section>
+<p>Na versão 12, o cálculo direto de luminância relativa no código resultou em 11,25 para 1 no texto dos cartões, 6,84 para 1 na pista revelada, 3,98 para 1 na borda sobre o cartão revelado e 9,76 para 1 no foco sobre o mesmo fundo. O teste local de lógica usou uma representação simplificada dos controles. No Chrome, testamos a navegação, a seleção com setas, a correção de uma resposta incorreta e a devolução do foco ao refazer. O teste de contraste compara texto e fundo sólido de elementos visíveis na configuração padrão, incluindo repetições. Não mede todas as combinações possíveis de estados interativos.</p>
+<a href="https://aldemararaujo.github.io/cubo/testes/acessibilidade.html">Repetir o teste de regressão no GitHub Pages</a>
+<h2 id="pendencias">Como concluir as verificações pendentes</h2>
+<p><strong>1. Leitores de tela.</strong> Usar NVDA com Firefox ou Chrome, VoiceOver com Safari e TalkBack com Chrome. Percorrer o índice, abrir um caso, selecionar alternativas, confirmar, refazer e recolher a discussão. Verificar se nomes, estados, correção e placar são anunciados na ordem esperada, sem perda ou duplicação.</p>
+<p><strong>2. Ampliação e dispositivos.</strong> Conferir no navegador com zoom nativo de 200% e 400%, além de iPhone, Android e tablet nas duas orientações. Repetir com fonte ampliada e alto contraste. Verificar se todo o texto continua legível, sem sobreposição, e se o foco permanece visível.</p>
+<p><strong>3. Conteúdo visual.</strong> Conferir cada uma das nove imagens na fonte com um docente e um usuário de leitor de tela. Verificar se a descrição permite resolver a atividade com informação equivalente, sem antecipar indevidamente a resposta.</p>
+<h2 id="criterios">Matriz por critério</h2><p>Os títulos são resumos em português. “Verificado no escopo” indica que a inspeção de código, o ensaio automático ou a amostra manual não identificou falha naquele aspecto. “Não aplicável” indica ausência da condição que ativa o critério.</p>
+<a href="https://www.w3.org/TR/WCAG22/">Consultar a norma WCAG 2.2 do W3C</a>
+<ul role="list"><li class="P"><h3>1.1.1 · A · Alternativas textuais</h3><strong>Validação parcial</strong><p>As nove figuras têm legenda descritiva, link para a fonte e mensagem se o arquivo falhar. Validar a equivalência com um docente e com usuários de leitor de tela.</p></li>
+<li class="N"><h3>1.2.1 · A · Áudio ou vídeo isolado</h3><strong>Não aplicável</strong><p>Não há gravações de áudio ou vídeo.</p></li>
+<li class="N"><h3>1.2.2 · A · Legendas gravadas</h3><strong>Não aplicável</strong><p>Não há vídeo com som.</p></li>
+<li class="N"><h3>1.2.3 · A · Audiodescrição ou alternativa</h3><strong>Não aplicável</strong><p>Não há mídia sincronizada.</p></li>
+<li class="N"><h3>1.2.4 · AA · Legendas ao vivo</h3><strong>Não aplicável</strong><p>Não há transmissão.</p></li>
+<li class="N"><h3>1.2.5 · AA · Audiodescrição gravada</h3><strong>Não aplicável</strong><p>Não há vídeos.</p></li>
+<li class="P"><h3>1.3.1 · A · Estrutura e relações</h3><strong>Validação parcial</strong><p>Títulos, listas, tabela com cabeçalhos, grupos de opções com legenda e rótulos. Conferir leitura das relações em tecnologia assistiva.</p></li>
+<li class="V"><h3>1.3.2 · A · Ordem da leitura</h3><strong>Verificado no escopo</strong><p>A ordem do documento acompanha a grade por linha, seguida de objetivos. A correção segue a questão.</p></li>
+<li class="V"><h3>1.3.3 · A · Instruções sensoriais</h3><strong>Verificado no escopo</strong><p>Instruções identificam ações pelo nome. As figuras têm explicação textual independente da posição e da cor.</p></li>
+<li class="V"><h3>1.3.4 · AA · Orientação</h3><strong>Verificado no escopo</strong><p>Sem bloqueio de orientação. Ensaio em janelas verticais e horizontais.</p></li>
+<li class="N"><h3>1.3.5 · AA · Finalidade dos campos</h3><strong>Não aplicável</strong><p>Não são solicitados dados pessoais.</p></li>
+<li class="V"><h3>1.4.1 · A · Uso da cor</h3><strong>Verificado no escopo</strong><p>Acerto, erro, alternativa escolhida e melhor alternativa são escritos. A página atual tem sublinhado.</p></li>
+<li class="N"><h3>1.4.2 · A · Controle de áudio</h3><strong>Não aplicável</strong><p>Sem reprodução de áudio.</p></li>
+<li class="P"><h3>1.4.3 · AA · Contraste de texto</h3><strong>Validação parcial</strong><p>Comparação de cores de texto e fundos sólidos, com limite conservador de 4,5 para 1. A medição não inclui texto incorporado em imagens.</p></li>
+<li class="P"><h3>1.4.4 · AA · Redimensionamento</h3><strong>Validação parcial</strong><p>Fontes relativas. Ensaio com raiz de 32 px em vez de 16 px. Repetir com zoom nativo e ajuste de fonte do dispositivo.</p></li>
+<li class="V"><h3>1.4.5 · AA · Imagens de texto</h3><strong>Verificado no escopo</strong><p>Navegação, enunciados e respostas são texto real. As figuras clínicas são material de interpretação.</p></li>
+<li class="P"><h3>1.4.10 · AA · Refluxo</h3><strong>Validação parcial</strong><p>Verificação de largura do documento, limites dos elementos e conteúdo interno em janela estreita.</p></li>
+<li class="P"><h3>1.4.11 · AA · Contraste de controles</h3><strong>Validação parcial</strong><p>Bordas e foco reforçados. Conferir os controles nativos em outros sistemas, inclusive em alto contraste.</p></li>
+<li class="P"><h3>1.4.12 · AA · Espaçamento</h3><strong>Validação parcial</strong><p>Ensaio com altura de linha 1,5, margem após parágrafos de 2 em, letras a 0,12 em e palavras a 0,16 em.</p></li>
+<li class="N"><h3>1.4.13 · AA · Conteúdo em foco ou ponteiro</h3><strong>Não aplicável</strong><p>Sem dicas ou painéis adicionais acionados apenas por foco ou passagem do ponteiro.</p></li>
+<li class="P"><h3>2.1.1 · A · Teclado</h3><strong>Validação parcial</strong><p>Percurso amostral no Chrome. Repetir com tecnologias assistivas e demais navegadores.</p></li>
+<li class="V"><h3>2.1.2 · A · Saída pelo teclado</h3><strong>Verificado no escopo</strong><p>Sem captura de teclas, modais bloqueantes ou retenção de foco. Tab e Shift com Tab seguem a ordem do documento.</p></li>
+<li class="N"><h3>2.1.4 · A · Atalhos de uma letra</h3><strong>Não aplicável</strong><p>Não há atalhos próprios de tecla única.</p></li>
+<li class="N"><h3>2.2.1 · A · Limites de tempo</h3><strong>Não aplicável</strong><p>Não há contagem regressiva nem expiração cronometrada.</p></li>
+<li class="N"><h3>2.2.2 · A · Pausa de conteúdo</h3><strong>Não aplicável</strong><p>Sem movimento contínuo, reprodução automática ou atualização periódica.</p></li>
+<li class="V"><h3>2.3.1 · A · Flashes</h3><strong>Verificado no escopo</strong><p>Conteúdo estático sem flashes.</p></li>
+<li class="V"><h3>2.4.1 · A · Pular blocos</h3><strong>Verificado no escopo</strong><p>Primeiro link transfere o foco para o título principal. O índice se fecha ao pular.</p></li>
+<li class="V"><h3>2.4.2 · A · Títulos das páginas</h3><strong>Verificado no escopo</strong><p>O título da aba identifica a seção, o tema ou o cenário.</p></li>
+<li class="P"><h3>2.4.3 · A · Ordem de foco</h3><strong>Validação parcial</strong><p>Foco no título ao mudar de rota, na correção ao responder e na primeira opção ao refazer. Repetir em leitor de tela.</p></li>
+<li class="V"><h3>2.4.4 · A · Finalidade dos links</h3><strong>Verificado no escopo</strong><p>O nome acessível de Ver caso identifica o paciente e o cenário. Fontes possuem contexto na legenda ou lista.</p></li>
+<li class="V"><h3>2.4.5 · AA · Múltiplas formas de localizar</h3><strong>Verificado no escopo</strong><p>Acesso pela grade, pelo índice de casos e pela sequência de casos vizinhos.</p></li>
+<li class="V"><h3>2.4.6 · AA · Títulos e rótulos</h3><strong>Verificado no escopo</strong><p>Os títulos distinguem história, exame, atividade, discussão e referências. A confirmação identifica a questão.</p></li>
+<li class="P"><h3>2.4.7 · AA · Foco visível</h3><strong>Validação parcial</strong><p>Contornos visíveis nos controles e nas opções. Conferir em contraste forçado e em outros navegadores.</p></li>
+<li class="P"><h3>2.4.11 · AA · Foco não encoberto</h3><strong>Validação parcial</strong><p>Sem cabeçalho fixo ou sobreposição persistente. Repetir com teclado de tela e zoom nativo.</p></li>
+<li class="N"><h3>2.5.1 · A · Gestos complexos</h3><strong>Não aplicável</strong><p>Nenhum gesto com trajetória ou vários pontos.</p></li>
+<li class="V"><h3>2.5.2 · A · Cancelamento do ponteiro</h3><strong>Verificado no escopo</strong><p>Botões e links usam ativação nativa por clique, sem execução ao pressionar o ponteiro.</p></li>
+<li class="V"><h3>2.5.3 · A · Rótulo no nome</h3><strong>Verificado no escopo</strong><p>O texto visível inicia o nome dos controles que têm rótulo adicional, inclusive cartões e confirmações.</p></li>
+<li class="N"><h3>2.5.4 · A · Movimento do aparelho</h3><strong>Não aplicável</strong><p>Sem ações dependentes de movimento.</p></li>
+<li class="N"><h3>2.5.7 · AA · Arrastar</h3><strong>Não aplicável</strong><p>Não há funções de arrastar.</p></li>
+<li class="P"><h3>2.5.8 · AA · Tamanho do alvo</h3><strong>Validação parcial</strong><p>Medição dos botões ativos, links, títulos expansíveis e rótulos clicáveis das opções com referência de 24 por 24 px CSS.</p></li>
+<li class="V"><h3>3.1.1 · A · Idioma principal</h3><strong>Verificado no escopo</strong><p>Documento identificado como português do Brasil.</p></li>
+<li class="V"><h3>3.1.2 · AA · Idioma de trechos</h3><strong>Verificado no escopo</strong><p>Texto didático em português. Nomes próprios, siglas e termos técnicos mantidos.</p></li>
+<li class="V"><h3>3.2.1 · A · Ao receber foco</h3><strong>Verificado no escopo</strong><p>O foco não abre links nem envia respostas.</p></li>
+<li class="V"><h3>3.2.2 · A · Ao escolher uma opção</h3><strong>Verificado no escopo</strong><p>A seleção habilita o botão. A correção depende de confirmação separada.</p></li>
+<li class="V"><h3>3.2.3 · AA · Navegação consistente</h3><strong>Verificado no escopo</strong><p>Mesmo cabeçalho, menu e ordem do índice em todas as rotas do Cubo.</p></li>
+<li class="V"><h3>3.2.4 · AA · Identificação consistente</h3><strong>Verificado no escopo</strong><p>Ações recorrentes usam os mesmos nomes e funções.</p></li>
+<li class="N"><h3>3.2.6 · A · Ajuda consistente</h3><strong>Não aplicável</strong><p>Não há canais de suporte, atendimento ou mecanismo de ajuda contextual recorrente. Como usar permanece no mesmo menu.</p></li>
+<li class="V"><h3>3.3.1 · A · Identificação de erro</h3><strong>Verificado no escopo</strong><p>A questão identifica por texto uma resposta incorreta e informa a opção escolhida.</p></li>
+<li class="V"><h3>3.3.2 · A · Instruções</h3><strong>Verificado no escopo</strong><p>Enunciados agrupados com alternativas. Há orientação para escolher e confirmar.</p></li>
+<li class="V"><h3>3.3.3 · AA · Sugestão de correção</h3><strong>Verificado no escopo</strong><p>O retorno identifica a melhor alternativa e apresenta o comentário.</p></li>
+<li class="V"><h3>3.3.4 · AA · Prevenção de erros em respostas</h3><strong>Verificado no escopo</strong><p>O aluno pode revisar a alternativa antes de confirmar e refazer a atividade. Não existe envio externo ou nota oficial.</p></li>
+<li class="N"><h3>3.3.7 · A · Entrada repetida</h3><strong>Não aplicável</strong><p>O fluxo não exige digitar novamente informações já fornecidas.</p></li>
+<li class="N"><h3>3.3.8 · AA · Autenticação acessível</h3><strong>Não aplicável</strong><p>Não há autenticação.</p></li>
+<li class="P"><h3>4.1.2 · A · Nome, função e valor</h3><strong>Validação parcial</strong><p>Controles nativos, nomes descritivos e estados expandidos. Conferir o anúncio de controles dinâmicos em leitores reais.</p></li>
+<li class="P"><h3>4.1.3 · AA · Mensagens de estado</h3><strong>Validação parcial</strong><p>Região de aviso para cartões e placar. O foco vai à correção. A fala e a sequência dos anúncios ainda precisam de validação.</p></li></ul>
+<a href="./">Voltar ao Cubo Vascular Mágico</a></main></body></html>
