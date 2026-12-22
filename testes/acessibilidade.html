@@ -16,7 +16,7 @@ if(themes.length!==9)throw Error('Grade inicial indisponível');
 const ver=$('footer').innerText.match(/Versão [0-9]+/)[0];
 let route='',mode='',count=0,checks=0,answers=0,minimum=30;
 function flag(msg){let key=mode+' '+msg;if(!issues.has(key))issues.set(key,[0,route]);issues.get(key)[0]++}
-async function go(hash){route=hash||'Início';await new Promise(r=>setTimeout(r,60));if(w.location.hash!==hash)await new Promise(resolve=>{w.addEventListener('hashchange',resolve,{once:true});w.location.replace(f.src+(hash||'#'));})}
+async function go(hash){route=hash||'Início';await new Promise(r=>setTimeout(r,58));if(w.location.hash!==hash)await new Promise(resolve=>{w.addEventListener('hashchange',resolve,{once:true});w.location.replace(f.src+(hash||'#'));})}
 function L(s){const values=s.match(/[\d.]+/g).slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return values[0]*.2126+values[1]*.7152+values[2]*.0722}
 function inspect(){
 count++;const root=d.documentElement;
@@ -37,8 +37,8 @@ const x=L(css.color),y=L(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);check
 }
 for(const [label,width,rules] of [['Padrão',1280,''],['Tablet',768,''],['Retrato',320,''],['Texto 200%',320,'html{font-size:200%!important}'],['Espaçamento',320,'*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}'],['Paisagem',740,'']]){
 mode=label;f.width=width;f.height=width===740?360:800;style.textContent=rules;statusEl.textContent=ver+' · '+mode;
-await go('');inspect();for(const h of ['#como-usar','#historico','#planejamento']){await go(h);inspect()}
-for(const h of themes){await go(h);$('#reset').click();inspect();all('.case-toggle').forEach(b=>b.click());inspect();if(label==='Padrão')cases.push(...all('.case-link').map(a=>a.hash))}
+await go('');if($('#directory')){$('#directory').open=true;all('#directory details').forEach(e=>e.open=true)}inspect();if($('#directory'))$('#directory').open=false;for(const h of ['#como-usar','#historico','#planejamento']){await go(h);inspect()}
+for(const h of themes){await go(h);all("#learning details").forEach(e=>e.open=true);$('#reset').click();inspect();all('.case-toggle').forEach(b=>b.click());inspect();if(label==='Padrão')cases.push(...all('.case-link').map(a=>a.hash))}
 if(new Set(cases).size!==81)throw Error('Número inesperado de casos');
 for(const h of cases){await go(h);all('#case-page details').forEach(e=>e.open=true);
 const fields=all('fieldset');if(fields.length!==4||new Set(fields.map(e=>e.querySelector('input').name)).size!==4)flag('Grupos de opções');
@@ -46,7 +46,7 @@ if(!$('.image-description')?.textContent.trim())flag('Descrição ausente');
 if(label==='Padrão'){for(const q of all('.quiz')){const reset=q.querySelector('button');if(!reset.disabled)reset.click()}
 for(const field of fields){field.querySelector('input').click();field.querySelector('.quiz-confirm').click();if(field.querySelector('.quiz-feedback').hidden)flag('Falha na confirmação');else answers++}}
 inspect()}
-results.push(label+' '+width+' px, '+root.clientWidth+' px úteis, '+w.getComputedStyle($('html')).fontSize+' na raiz');out.textContent=results.join('\n');
+results.push(label+' '+width+' px, '+d.documentElement.clientWidth+' px úteis, '+w.getComputedStyle($('html')).fontSize+' na raiz');out.textContent=results.join('\n');
 }
 statusEl.textContent=ver+' · Testes concluídos. '+count+' estados, '+answers+' respostas, '+checks+' contrastes, mínimo '+minimum.toFixed(2)+':1. '+issues.size+' tipos de alerta.';
 out.textContent+='\n'+[...issues].map(([key,[n,h]])=>key+' × '+n+' em '+h).join('\n')
